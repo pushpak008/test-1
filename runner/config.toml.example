@@ -1,0 +1,10 @@
+concurrent = 1
+check_interval = 0
+
+[[runners]]
+  name = "deploy-vm-runner"
+  url = "https://gitlab.com/"
+  token = "REPLACE_WITH_TOKEN"
+  executor = "shell"
+  environment = ["CI=true"]
+  [runners.cache]

@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  app:
+    image: ${IMAGE}
+    restart: always
+    ports:
+      - "${HOST_PORT:-80}:${CONTAINER_PORT:-3000}"
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "sh", "-c", "curl -f http://localhost:${CONTAINER_PORT}/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 6

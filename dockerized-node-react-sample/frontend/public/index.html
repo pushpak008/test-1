@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample React Frontend</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  </head>
+  <body>
+    <div id="root">
+      <h1>Sample Frontend</h1>
+      <p id="msg">Loading...</p>
+      <button id="btn">Call Backend /api/hello</button>
+    </div>
+    <script>
+      document.getElementById('btn').addEventListener('click', async () => {
+        try {
+          const res = await fetch('/api/hello');
+          const j = await res.json();
+          document.getElementById('msg').innerText = JSON.stringify(j);
+        } catch (e) {
+          document.getElementById('msg').innerText = 'Error: ' + e.message;
+        }
+      });
+    </script>
+  </body>
+</html>
